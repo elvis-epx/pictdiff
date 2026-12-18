@@ -74,7 +74,8 @@ fn main()
 	
 		for i in 0..3 {
 			diffpixel[i] += diffminus[i];
-			diffpixel[i] -= totplus;
+			// Alpha difference darkens all channels equally (gray)
+			diffpixel[i] -= totplus + diffs[3].abs();
 			diffpixel[i] += diffplus[i];
 			if absdiff > 0 && absdiff < minute {
 				diffpixel[i] -= increase_minute;

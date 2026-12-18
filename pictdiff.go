@@ -43,7 +43,8 @@ func calcrow(c chan calcrowret, img1 *image.NRGBA, img2 *image.NRGBA, y int, wid
         copy(p2, img2.Pix[off2:])
 
 		totplus := 0
-		absdiff := Abs(int(p2[3]) - int(p1[3]))
+		alphadiff := Abs(int(p2[3]) - int(p1[3]))
+		absdiff := alphadiff
 		diffpixel := [3]int{255, 255, 255}
 
 		for i := 0; i < 3; i += 1 {
@@ -55,7 +56,8 @@ func calcrow(c chan calcrowret, img1 *image.NRGBA, img2 *image.NRGBA, y int, wid
 		totaldiff += absdiff
 
 		for i := 0; i < 3; i += 1 {
-			diffpixel[i] -= totplus
+			// Alpha difference darkens all channels equally (gray)
+			diffpixel[i] -= totplus + alphadiff
 			if absdiff > 0 && absdiff < 5 {
 				diffpixel[i] -= 2
 			}

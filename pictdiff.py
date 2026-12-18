@@ -48,7 +48,8 @@ for y in range(img1.size[1]):
 		p1 = i1[x, y]
 		p2 = i2[x, y]
 		diffpixel = [255, 255, 255]
-		absdiff = abs(p2[3] - p1[3])
+		alphadiff = abs(p2[3] - p1[3])
+		absdiff = alphadiff
 		diffs = [0, 0, 0]
 		totplus = 0
 
@@ -61,7 +62,8 @@ for y in range(img1.size[1]):
 		totaldiff += absdiff
 
 		for i in range(0, 3):
-			diffpixel[i] -= totplus
+			# Alpha difference darkens all channels equally (gray)
+			diffpixel[i] -= totplus + alphadiff
 			if absdiff > 0 and absdiff < MINUTE:
 				# Increase contrast of minute differences
 				diffpixel[i] -= INCREASE_MINUTE

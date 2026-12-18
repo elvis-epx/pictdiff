@@ -61,7 +61,8 @@ async function compare(img1, img2, imgmap)
 
         var i;
         var diffpixel = [255, 255, 255];
-        var absdiff = Math.abs(p2[3] - p1[3]);
+        var alphadiff = Math.abs(p2[3] - p1[3]);
+        var absdiff = alphadiff;
         var diffs = [0, 0, 0];
         var totplus = 0;
 
@@ -73,7 +74,8 @@ async function compare(img1, img2, imgmap)
         }
 
         for (i = 0; i < 3; ++i) {
-            diffpixel[i] -= totplus;
+            // Alpha difference darkens all channels equally (gray)
+            diffpixel[i] -= totplus + alphadiff;
             if (absdiff > 0 && absdiff < 5) {
                 diffpixel[i] -= 2;
             }

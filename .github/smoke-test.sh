@@ -17,5 +17,6 @@ check() {
 check old new 2089964
 check olda newa 11180000
 check oldb newb 17711226
+check oldc newc 321
 
 rm -rf "$TMP"
